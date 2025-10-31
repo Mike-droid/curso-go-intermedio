@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"strconv"
+	"time"
 )
 
 func main() {
@@ -33,7 +34,20 @@ func main() {
     for index, value := range mySlice {
         fmt.Printf("Index: %d, Value: %d\n", index, value)
     }
-    
+
     mySlice = append(mySlice, 15)
     fmt.Println(mySlice)
+
+    myChannel := make(chan int)
+    go doSomething(myChannel)
+    <-myChannel
+
+    myPointer := &x
+    fmt.Println("Pointer:", *myPointer)
+}
+
+func doSomething(channel chan int) {
+	time.Sleep(3 * time.Second)
+	fmt.Println("Done!")
+	channel <- 1
 }
