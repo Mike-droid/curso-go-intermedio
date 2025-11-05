@@ -21,7 +21,7 @@ type SMSNotification struct {
 }
 
 func (SMSNotification) SendNotification() {
-	fmt.Println("Sending notification in SMS")
+	fmt.Println("Sending notification via SMS")
 }
 
 type SMSNotificationSender struct {
@@ -38,4 +38,57 @@ func (SMSNotificationSender) GetSenderMethod() string {
 
 func (SMSNotificationSender) GetSenderChannel() string {
 	return "Twilio"
+}
+
+type EmailNotification struct {
+
+}
+
+func (EmailNotification) SendNotification() {
+	fmt.Println("Sending notification via Email")
+}
+
+func (EmailNotification) GetSender() ISender {
+	return EmailNotificationSender{}
+}
+
+type EmailNotificationSender struct {
+
+}
+
+func (EmailNotificationSender) GetSenderMethod() string {
+	return "Email"
+}
+
+func (EmailNotificationSender) GetSenderChannel() string {
+	return "SES"
+}
+
+func getNotificationFactory(notificationType string) (INotificationFactory, error) {
+	if notificationType == "SMS" {
+		return &SMSNotification{}, nil
+	}
+	if notificationType == "Email" {
+		return &EmailNotification{}, nil
+	}
+	return nil, fmt.Errorf("Invalid notification type")
+}
+
+func sendNotification(f INotificationFactory) {
+	f.SendNotification()
+}
+
+func getMethod(f INotificationFactory) {
+	fmt.Println(f.GetSender().GetSenderMethod())
+}
+
+func main() {
+	smsFactory, _ := getNotificationFactory("SMS")
+	emailFactory, _ := getNotificationFactory("Email")
+
+	sendNotification(smsFactory)
+	getMethod(smsFactory)
+
+	sendNotification(emailFactory)
+	getMethod(emailFactory)
 }
