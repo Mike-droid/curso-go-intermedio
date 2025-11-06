@@ -4,7 +4,7 @@ import (
 	"fmt"
 )
 
-func main() {
+func doubleNumber() {
 	myNum:= 5
 	double := func(num int) int {
 		return num * 2
