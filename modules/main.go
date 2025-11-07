@@ -1,11 +1,18 @@
 package main
 
 import (
-	"github.com/donvito/hellomod"
-	hellomod2 "github.com/donvito/hellomod/v2"
+	"fmt"
+	"github.com/Mike-droid/passgen"
 )
 
 func main() {
-	hellomod.SayHello()
-	hellomod2.SayHello("Mike")
+	cfg := passgen.Config {
+		Length : 20,
+		UseUpper : true,
+		UseLower : true,
+		UseNumbers : true,
+		UseSymbols : true,
+	}
+
+	fmt.Println(passgen.Generate(cfg))
 }
