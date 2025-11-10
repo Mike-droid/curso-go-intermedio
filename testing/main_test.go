@@ -3,12 +3,6 @@ package main
 import "testing"
 
 func TestSum(t *testing.T) {
-	/*total := sum(5,5)
-
-	if total != 10 {
-		t.Errorf("Expected sum of 5 and 5 to be 10, got %d", total)
-		}*/
-
 	tables := []struct {
 		a int
 		b int
