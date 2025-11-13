@@ -4,13 +4,13 @@ import "testing"
 
 func TestGetFullTimeEmployeeById(t *testing.T) {
 	table := []struct {
-		id               int
+		id               string
 		dni              string
 		mockFunc         func()
 		expectedEmployee FullTimeEmployee
 	}{
 		{
-			id:  1,
+			id:  "1",
 			dni: "1",
 			mockFunc: func() {
 				GetEmployeeById = func(id string) (Employee, error) {
@@ -23,15 +23,40 @@ func TestGetFullTimeEmployeeById(t *testing.T) {
 					return Person{
 						DNI:  "1",
 						Name: "John Doe",
-						Age:  30,
+						Age:  27,
 					}, nil
 				}
 			},
-			expectedEmployee: FullTimeEmployee{},
+			expectedEmployee: FullTimeEmployee{
+				Person: Person {
+					Age: 27,
+					DNI: "1",
+					Name: "John Doe",
+				},
+				Employee: Employee{
+					Id: "1",
+					Position: "CEO",
+				},
+			},
 		},
 	}
 
+	originalGetEmployeeById := GetEmployeeById
+	originalGetPersonByDNI := GetPersonByDNI
+
 	for _, test := range table {
 		test.mockFunc()
+		ft, error := GetFullTimeEmployeeById(test.id, test.dni)
+
+		if error != nil {
+			t.Errorf("GetFullTimeEmployeeById(%s, %s) returned error: %v", test.id, test.dni, error)
+		}
+
+		if ft.Age != test.expectedEmployee.Age {
+			t.Errorf("Error in Age, got %d but expected %d", ft.Age, test.expectedEmployee.Age)
+		}
 	}
+
+	GetEmployeeById = originalGetEmployeeById
+	GetPersonByDNI = originalGetPersonByDNI
 }
