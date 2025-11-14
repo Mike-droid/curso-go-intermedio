@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-func main() {
+func main3() {
 	var wg sync.WaitGroup
 	for i := range 10 {
 		wg.Add(1)
@@ -15,7 +15,7 @@ func main() {
 	wg.Wait()
 }
 
-func doSomething(index int, wg *sync.WaitGroup) {
+func doSomething2(index int, wg *sync.WaitGroup) {
 	defer wg.Done()
 	fmt.Println("started", index)
 	time.Sleep(2 * time.Second)

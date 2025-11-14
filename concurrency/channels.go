@@ -2,7 +2,7 @@ package main
 
 import "fmt"
 
-func main() {
+func main2() {
 	channel := make(chan int, 2)
 
 	channel <- 1
