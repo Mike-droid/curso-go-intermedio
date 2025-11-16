@@ -2,7 +2,7 @@ package main
 
 import "fmt"
 
-func main() {
+func main6() {
 	tasks := []int{2,3,4,5,7,10,12,40}
 	nWorkers := 3
 	jobs := make(chan int, len(tasks))
