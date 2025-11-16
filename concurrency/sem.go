@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-func main() {
+func main4() {
 	c := make(chan int, 5)
 	var wg sync.WaitGroup
 
