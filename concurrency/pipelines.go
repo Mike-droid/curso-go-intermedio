@@ -26,7 +26,7 @@ func Print(c <-chan int) {
 	}
 }
 
-func main() {
+func main5() {
 	generator := make(chan int)
 	doubles := make(chan int)
 
